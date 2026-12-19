@@ -1,0 +1,90 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <main class="cart-page">
+        <div class="cart-page-head">
+            <div>
+                <p class="cart-eyebrow">Your selections</p>
+                <h1>Shopping Cart</h1>
+                <p class="cart-intro">Review your items and update quantities before you continue.</p>
+            </div>
+            <a class="cart-continue-link" href="{% url 'home' %}">Continue shopping</a>
+        </div>
+
+        {% if cart_products %}
+            <div class="cart-content">
+                <section class="cart-items-card" aria-labelledby="cart-items-title">
+                    <div class="cart-card-heading">
+                        <h2 id="cart-items-title">Cart items</h2>
+                        <span class="cart-item-count">{{ cart_products|length }} item{{ cart_products|pluralize }}</span>
+                    </div>
+                    <div class="cart-table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in cart_products %}
+                                    <tr>
+                                        <td>
+                                            <div class="cart-product-cell">
+                                                <img class="cart-product-image" src="{{ i.product.pimage.url }}" alt="{{ i.product.pname }}">
+                                                <div class="cart-product-info">
+                                                    <div class="cart-product-name" title="{{ i.product.pname }}">
+                                                        {{ i.product.pname|truncatewords:10 }}
+                                                    </div>
+                                                    <span class="cart-product-caption">Ready for your order</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="cart-price">₹ {{ i.product.price }}</td>
+                                        <td>
+                                            <div class="cart-quantity-controls">
+                                                <a class="cart-quantity-button" href="{% url 'minus' i.id %}" aria-label="Decrease quantity of {{ i.product.pname }}">−</a>
+                                                <span>{{ i.cquantity }}</span>
+                                                <a class="cart-quantity-button" href="{% url 'plus' i.id %}" aria-label="Increase quantity of {{ i.product.pname }}">+</a>
+                                            </div>
+                                        </td>
+                                        <td class="cart-price">₹ {{ i.total_price }}</td>
+                                        <td>
+                                            <a class="cart-remove-button" href="{% url 'remove_cart' i.id %}" aria-label="Remove {{ i.product.pname }} from cart">Remove</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <aside class="cart-summary-card" aria-labelledby="cart-summary-title">
+                    <h2 id="cart-summary-title">Order summary</h2>
+                    <div class="cart-summary-total">
+                        <span>Total amount :</span>
+                        <strong>₹ {{ TA }}</strong>
+                    </div>
+                    <p class="cart-summary-note">Your delivery details will be confirmed during checkout.</p>
+                    <a class="cart-checkout-button" href="{% url 'check_out' %}">Proceed to checkout</a>
+                </aside>
+            </div>
+        {% else %}
+            <section class="cart-empty-state" aria-labelledby="cart-empty-title">
+                <div class="cart-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" focusable="false">
+                        <path d="M8 10h5l4 21h19l5-15H15"></path>
+                        <circle cx="20" cy="38" r="2.5"></circle>
+                        <circle cx="34" cy="38" r="2.5"></circle>
+                    </svg>
+                </div>
+                <h2 id="cart-empty-title">Your cart is empty</h2>
+                <p>Looks like you haven't added anything yet. Find something you'll love.</p>
+                <a class="cart-checkout-button" href="{% url 'home' %}">Browse products</a>
+            </section>
+        {% endif %}
+    </main>
+{% endblock %}

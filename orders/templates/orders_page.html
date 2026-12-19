@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="order-page">
+    <div class="head">
+        <h2>All Yours Orders..!</h2>
+        <a href="{% url 'home' %}">Go Back</a>
+    </div>
+    <div class="content">
+        {% for i in all_orders %}
+            {{i.id}} <br>
+            <img src="{{i.product.pimage.url}}" height="100" width="100" alt=""> <br>
+            {{i.total_amount}} <br>
+            {{i.status}} <br>
+            {{i.created_at}} <br>
+            <a href="{% url 'order_details' i.id %}">View Order Details</a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

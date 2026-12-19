@@ -1,0 +1,40 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="auth-card-header">
+                <p class="auth-eyebrow">Account settings</p>
+                <a class="auth-text-link auth-card-back-link" href="{% url 'profile' %}">Back to profile</a>
+            </div>
+            <h1>Edit profile</h1>
+            <div class="update-avatar">
+                <img class="profile-avatar" src="{{ prof_img.profile_image.url }}" alt="{{ request.user.username }} profile photo">
+            </div>
+            <form class="auth-form" action="" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="auth-field">
+                    <label for="profile-photo">Profile photo</label>
+                    <input type="file" name="pic" id="profile-photo" accept="image/*">
+                </div>
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input type="text" name="uname" id="username" value="{{ request.user.username }}" disabled>
+                </div>
+                <div class="auth-field">
+                    <label for="first-name">First name</label>
+                    <input type="text" name="fname" id="first-name" value="{{ request.user.first_name }}" autocomplete="given-name">
+                </div>
+                <div class="auth-field">
+                    <label for="last-name">Last name</label>
+                    <input type="text" name="lname" id="last-name" value="{{ request.user.last_name }}" autocomplete="family-name">
+                </div>
+                <div class="auth-field">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" value="{{ request.user.email }}" autocomplete="email">
+                </div>
+                <button class="auth-button auth-submit" type="submit">Save changes</button>
+            </form>
+        </section>
+    </main>
+{% endblock %}

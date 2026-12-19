@@ -1,0 +1,97 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main class="order-page checkout-page">
+    <header class="order-page-heading">
+        <div>
+            <p class="order-eyebrow">Almost there</p>
+            <h1>Checkout</h1>
+            <p class="order-page-intro">Choose where to send your order and review your items.</p>
+        </div>
+        <a class="order-outline-link" href="{% url 'cart_page' %}">Back to cart</a>
+    </header>
+
+    <form class="checkout-layout" action="{% url 'place_order' %}" method="POST">
+        {% csrf_token %}
+        <div class="checkout-main">
+            <section class="checkout-card" aria-labelledby="delivery-title">
+                <div class="checkout-card-heading">
+                    <span class="checkout-step">1</span>
+                    <div>
+                        <h2 id="delivery-title">Delivery address</h2>
+                        <p>Select the address for this delivery.</p>
+                    </div>
+                </div>
+
+                {% if address_list %}
+                    <div class="address-options">
+                        {% for i in address_list %}
+                            <label class="address-option" for="address-{{ i.id }}">
+                                <input type="radio" name="selected_address" value="{{ i.id }}" id="address-{{ i.id }}">
+                                <span class="address-option-content">
+                                    <span class="address-option-name">
+                                        {{ i.fullname }}
+                                        {% if i.is_default %}<span class="address-default-badge">Default</span>{% endif %}
+                                    </span>
+                                    <span>{{ i.address }}</span>
+                                    <span>{{ i.city }}, {{ i.state }} {{ i.pincode }}</span>
+                                    <span class="address-mobile">Phone: {{ i.mobile }}</span>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="checkout-no-address">
+                        <p>You need to add a delivery address before placing your order.</p>
+                        <a class="order-outline-link" href="{% url 'add_address' %}">Add an address</a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section class="checkout-card" aria-labelledby="review-title">
+                <div class="checkout-card-heading">
+                    <span class="checkout-step">2</span>
+                    <div>
+                        <h2 id="review-title">Review items</h2>
+                        <p>{{ cart_value|length }} item{{ cart_value|length|pluralize }} in your order</p>
+                    </div>
+                </div>
+                <div class="checkout-items">
+                    {% for i in cart_value %}
+                        <article class="checkout-item">
+                            <img src="{{ i.product.pimage.url }}" alt="{{ i.product.pname }}">
+                            <div class="checkout-item-info">
+                                <h3>{{ i.product.pname }}</h3>
+                                <p>₹ {{ i.product.price }} <span aria-hidden="true">·</span> Qty {{ i.cquantity }}</p>
+                            </div>
+                            <strong>₹ {{ i.total_price }}</strong>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+            <h2 id="checkout-summary-title">Order summary</h2>
+            <div class="checkout-summary-row">
+                <span>Items ({{ cart_value|length }})</span>
+                <span>₹ {{ total_amount }}</span>
+            </div>
+            <div class="checkout-summary-row">
+                <span>Delivery</span>
+                <span class="checkout-free">Free</span>
+            </div>
+            <div class="checkout-total-row">
+                <span>Total</span>
+                <strong>₹ {{ total_amount }}</strong>
+            </div>
+            {% if address_list %}
+                <button class="order-primary-button" type="submit">Place order</button>
+            {% else %}
+                <a class="order-primary-link checkout-disabled-link" href="{% url 'add_address' %}">Add delivery address</a>
+            {% endif %}
+            <p class="checkout-secure-note">Your order details will be available in your account.</p>
+        </aside>
+    </form>
+</main>
+{% endblock %}

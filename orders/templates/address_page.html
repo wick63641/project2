@@ -1,0 +1,63 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main class="address-page">
+    <div class="address-page-head">
+        <div>
+            <p class="address-eyebrow">Saved information</p>
+            <h1>My addresses</h1>
+            <p class="address-intro">Manage the addresses you use for delivery.</p>
+        </div>
+        <a class="address-add-button" href="{% url 'add_address' %}">
+            <span aria-hidden="true">+</span> Add address
+        </a>
+    </div>
+
+    {% if user_address %}
+        <section class="address-grid" aria-label="Saved addresses">
+            {% for i in user_address %}
+                <article class="address-card">
+                    <div class="address-card-head">
+                        <div class="address-avatar" aria-hidden="true">{{ i.fullname|first|upper }}</div>
+                        <div>
+                            <h2>{{ i.fullname }}</h2>
+                            {% if i.is_default %}
+                                <span class="address-default-badge">Default address</span>
+                            {% else %}
+                                <span class="address-default-badge">Not a Default address</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <dl class="address-details">
+                        <div>
+                            <dt>Mobile</dt>
+                            <dd>{{ i.mobile }}</dd>
+                        </div>
+                        <div>
+                            <dt>Address</dt>
+                            <dd>{{ i.address }}</dd>
+                        </div>
+                        <div class="address-location">
+                            <dt>Location</dt>
+                            <dd>{{ i.city }}, {{ i.state }} - {{ i.pincode }}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="address-card-actions">
+                        <a class="address-action address-action-edit" href="{% url 'update_address' i.id %}">Edit</a>
+                        <a class="address-action address-action-remove" href="{% url 'address_remove' i.id %}" onclick="return confirm('Remove this address?');">Remove</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>        
+    {% else %}
+        <section class="address-empty">
+            <div class="address-empty-icon" aria-hidden="true">⌂</div>
+            <h2>No addresses saved yet</h2>
+            <p>Add a delivery address to make checkout faster.</p>
+            <a class="address-add-button" href="{% url 'add_address' %}">Add your first address</a>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

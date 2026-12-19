@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main class="order-page order-result-page">
+    <section class="order-result-card">
+        <div class="order-success-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+                <path d="m13 24 7 7 15-16"></path>
+            </svg>
+        </div>
+        <p class="order-eyebrow">Order placed</p>
+        <h1>Thank you for your order!</h1>
+        <p class="order-result-intro">Your order has been placed successfully. We’ll keep you updated as it moves along.</p>
+        
+
+            {{order.product.pname}}
+            {{order.id}} <br>
+            <!-- <img src="{{product.pimage.url}}" height="100" width="100" alt=""> <br> -->
+            <!-- {{pname}} <br>
+            {{price}} <br> -->
+            {{order.total_amount}} <br>
+            {{order.status}} <br>
+            {{order.created_at}}  <br>
+        
+
+        <div class="order-result-actions">
+            <a class="order-primary-link" href="{% url 'order_details' order.id %}">View order details</a>
+            <a class="order-outline-link" href="{% url 'orders_page' %}">My orders</a>
+            <a class="order-text-link" href="{% url 'home' %}">Continue shopping</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

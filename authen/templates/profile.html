@@ -1,0 +1,35 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <main class="auth-page">
+        <section class="auth-card profile-card">
+            <p class="auth-eyebrow">Your account</p>
+            <h1>Profile</h1>
+            <img class="profile-avatar" src="{{ prof_img.profile_image.url }}" alt="{{ request.user.username }} profile photo">
+            <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+            <dl class="profile-details">
+                <div>
+                    <dt>First name</dt>
+                    <dd>{{ request.user.first_name|default:"Not provided" }}</dd>
+                </div>
+                <div>
+                    <dt>Last name</dt>
+                    <dd>{{ request.user.last_name|default:"Not provided" }}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{{ request.user.email|default:"Not provided" }}</dd>
+                </div>
+                <div>
+                    <dt>Username</dt>
+                    <dd>{{ request.user.username }}</dd>
+                </div>
+            </dl>
+            <div class="auth-actions">
+                <a class="auth-button" href="{% url 'update' %}">Edit profile</a>
+                <a class="auth-button auth-button-secondary" href="{% url 'reset_password' %}">Reset password</a>
+                <a class="auth-text-link" href="{% url 'logout_' %}">Log out</a>
+            </div>
+        </section>
+    </main>
+{% endblock %}

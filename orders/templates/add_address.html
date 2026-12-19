@@ -1,0 +1,19 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main class="auth-page address-form-page">
+    <section class="auth-card address-form-card">
+        <div class="auth-card-header">
+            <p class="auth-eyebrow">Delivery details</p>
+            <a class="auth-text-link auth-card-back-link" href="{% url 'address_page' %}">Cancel and go back</a>
+        </div>
+        <h1>Add a new address</h1>
+        <p class="auth-intro">Enter the details for your delivery location.</p>
+        <form class="auth-form" action="" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="auth-button auth-submit" type="submit">Save address</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <main class="product-detail-page">
+        <a class="product-back-link" href="{% url 'home' %}">&larr; Back to products</a>
+
+        <article class="product-detail-card">
+            <div class="product-detail-image">
+                <img src="{{ product_detail.pimage.url }}" alt="{{ product_detail.pname }}">
+            </div>
+            <div class="product-detail-info">
+                <p class="product-category">{{ product_detail.category.cname }}</p>
+                <h1 title="{{ product_detail.pname }}">{{ product_detail.pname }}</h1>
+                <p class="product-detail-price">₹ {{ product_detail.price }}</p>
+                {% if product_detail.pdesc|length > 280 %}
+                    <details class="product-description-more">
+                        <summary>
+                            <span class="product-description-preview">{{ product_detail.pdesc }}</span>
+                            <span class="product-description-toggle">
+                                <span class="product-description-open-label">Read full description</span>
+                                <span class="product-description-close-label">Show less</span>
+                            </span>
+                        </summary>
+                        <p class="product-description-full">{{ product_detail.pdesc }}</p>
+                    </details>
+                {% else %}
+                    <p class="product-description">{{ product_detail.pdesc }}</p>
+                {% endif %}
+                <p class="product-stock">Available quantity: <strong>{{ product_detail.quantity }}</strong></p>
+                <a class="product-add-button" href="{% url 'add_to_cart' product_detail.id %}">
+                    Add to Cart
+                </a>
+            </div>
+        </article>
+
+        {% if rel_prod %}
+            <section class="related-products">
+                <div class="related-products-heading">
+                    <p class="product-category">You may also like</p>
+                    <h2>Related products</h2>
+                </div>
+                <div class="related-products-grid">
+                    {% for i in rel_prod %}
+                        <article class="related-product-card">
+                            <a class="related-product-image" href="{% url 'view_prod' i.id %}">
+                                <img src="{{ i.pimage.url }}" alt="{{ i.pname }}">
+                            </a>
+                            <h3 class="related-product-title">{{ i.pname }}</h3>
+                            <p class="related-product-price">₹ {{ i.price }}</p>
+                            <div class="related-product-actions">
+                                <a class="related-view-button" href="{% url 'view_prod' i.id %}">View Product</a>
+                                <a class="related-cart-button" href="{% url 'add_to_cart' i.id %}">Add to Cart</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </main>
+{% endblock %}

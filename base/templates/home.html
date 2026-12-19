@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+
+{% block content %}
+    <center class="home-page">
+        {% if trend %}
+            <h4 style="color: red;">Trending :</h4>
+        {% endif %}
+
+        {% if offer %}
+            <h4 style="color: red;">Offer :</h4>
+        {% endif %}
+
+        <div class="home-product-grid">
+        {% for i in all_products %}
+            <div class="card">
+                <div class="p_image">
+                    <img src="{{i.pimage.url}}"  alt="" style="height: 200px; width: 200px;">
+                </div>
+                <div class="title">{{i.pname}}</div>
+                <div class="price">{{i.price}}</div>
+                <div class="quantity">{{i.quantity}}</div>
+                <div class="btns">
+                    <div class="view_btn"><a href="{% url 'view_prod' i.id %}">View Product</a> </div>
+                    <div class="cart_btn"><a href="{% url 'add_to_cart' i.id %}">Add to Cart</a></div>
+                </div>
+            </div>
+        {% endfor %} 
+        </div>
+    </center>
+{% endblock %}
